@@ -1,0 +1,419 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Разбор лендинга «Мять»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (68ch) for prose, screenshots break out to a wider frame; measurements set in mono like redlines */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#15171c; --muted:#5a6070; --line:#dde1e8;
+  --red:#d93036; --red-soft:#fde9ea; --amber:#a86400; --amber-soft:#fdf1dc;
+  --green:#22774a; --green-soft:#e3f3ea; --grey-soft:#eceef2;
+  --bar:#d93036; --bar-ok:#8a93a3; --bar-ink:#ffffff;
+  --sans:"Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --col:44rem; --wide:70rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121418; --surface:#1a1d23; --ink:#eceef2; --muted:#a3aab8; --line:#2c313b;
+  --red:#ff6b6f; --red-soft:#3a1d20; --amber:#f0b354; --amber-soft:#3a2c14;
+  --green:#5fcf92; --green-soft:#16301f; --grey-soft:#252a33; --bar:#e2484d; --bar-ok:#5d6575; --bar-ink:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121418; --surface:#1a1d23; --ink:#eceef2; --muted:#a3aab8; --line:#2c313b;
+  --red:#ff6b6f; --red-soft:#3a1d20; --amber:#f0b354; --amber-soft:#3a2c14;
+  --green:#5fcf92; --green-soft:#16301f; --grey-soft:#252a33; --bar:#e2484d; --bar-ok:#5d6575; --bar-ink:#ffffff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.page{max-width:var(--wide);margin:0 auto}
+.col{max-width:var(--col)}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+code,.m{font-family:var(--mono);font-size:.86em;font-variant-numeric:tabular-nums}
+code{background:var(--grey-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.label{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+header.top{padding-block:56px 40px;border-bottom:1px solid var(--line);display:grid;gap:28px}
+header.top .lead{font-size:19px;color:var(--muted);max-width:var(--col)}
+.score{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-width:0;flex:1 1 180px}
+.stat b{display:block;font-family:var(--mono);font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.p1 b{color:var(--red)} .stat.p2 b{color:var(--amber)}
+
+section{padding-block:56px 0;display:grid;gap:24px}
+.intro{color:var(--muted);max-width:var(--col)}
+
+ul.plain{margin:0;padding-left:1.2em;display:grid;gap:8px;max-width:var(--col)}
+ol.steps{margin:0;padding-left:1.4em;display:grid;gap:10px;max-width:var(--col)}
+ol.steps li::marker{font-family:var(--mono);color:var(--red);font-weight:600}
+
+.good{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.good div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:8px;align-content:start}
+.good h3{font-size:18px}
+.good p{color:var(--muted);font-size:16px}
+
+.chip{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px}
+.chip.p1{background:var(--red-soft);color:var(--red)}
+.chip.p2{background:var(--amber-soft);color:var(--amber)}
+
+.issues{display:grid;gap:20px}
+.issue{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+.issue .txt{display:grid;gap:14px;min-width:0}
+.issue h3 .chip{margin-right:10px;vertical-align:3px}
+.issue dl{margin:0;display:grid;gap:14px}
+.issue dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.issue dd{margin:2px 0 0}
+.issue dd ul{margin:4px 0 0;padding-left:1.1em;display:grid;gap:4px}
+.issue dd.fix{border-left:2px solid var(--green);padding-left:12px}
+.issue figure{min-width:0}
+@media (max-width:900px){.issue{grid-template-columns:1fr;padding:20px}}
+
+figure{margin:0;display:grid;gap:8px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:var(--grey-soft)}
+figcaption{font-size:14px;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.phones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.phones img{border-radius:14px}
+@media (max-width:1000px){.phones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.portrait-shot{max-width:360px}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--grey-soft)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{color:var(--red);font-weight:600}
+.warn{color:var(--amber);font-weight:600}
+
+.gaps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 20px 16px;display:grid;gap:10px}
+.gap-row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.gap-row .name{color:var(--muted);overflow-wrap:anywhere}
+.track{position:relative;height:22px}
+.fill{height:100%;background:var(--bar-ok);border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;min-width:42px}
+.fill.out{background:var(--bar)}
+.fill span{font-family:var(--mono);font-size:12px;color:var(--bar-ink);font-weight:600}
+.target{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.5}
+.gaps .note{font-size:13px;color:var(--muted)}
+@media (max-width:560px){.gap-row{grid-template-columns:1fr;gap:4px}}
+
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;max-width:56rem}
+.scale>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:6px;align-content:start}
+.scale .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-block:4px;font-size:15px}
+.scale .row:last-of-type{border-bottom:0}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+
+footer.end{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:var(--col)}
+</style>
+
+<div class="page" lang="ru">
+
+<header class="top">
+  <p class="label">Дизайн-ревью · 20 ноября 2026</p>
+  <h1>Разбор лендинга школы «Мять»</h1>
+  <p class="lead">Страница <a href="https://newmyatstudio.myatbrands.ru/29/" target="_blank" rel="noopener">newmyatstudio.myatbrands.ru/29/</a> — продающий лендинг школы разминаний и косметических СПА-ритуалов. Цель страницы — заявка на открытый урок. Проверено в браузере на ширинах 1440, 1024, 768 и 390 px; отступы, кегли и контраст замерены по DOM, плюс Lighthouse и автоматические проверки дизайна.</p>
+  <div class="score">
+    <div class="stat"><b>25/40</b><span>по 10 эвристикам Нильсена — средне</span></div>
+    <div class="stat p1"><b>3</b><span>серьёзные проблемы (P1)</span></div>
+    <div class="stat p2"><b>3</b><span>заметные проблемы (P2)</span></div>
+    <div class="stat"><b>569 КБ</b><span>вес страницы, LCP 0,25–0,7 с</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>Коротко</h2>
+  <ul class="plain">
+    <li><strong>Сильная сторона</strong> — строгая визуальная система: пять цветов, без скруглений и теней, одна гарнитура, ч/б фото. Текст на сплошном фоне везде читается.</li>
+    <li><strong>Главные проблемы:</strong> первый экран выглядит недоделанным (шов по центру, заголовок до края окна, белый текст на светлом фото); отступы между секциями скачут от 48 до 192 px; у компонентов по несколько вариантов; на странице нет цены, сроков и даты.</li>
+    <li><strong>Порядок исправлений:</strong> первый экран → рамка фокуса → факты для решения → одна шкала отступов → одна кнопка и один аккордеон.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Что сделано хорошо</h2>
+  <div class="good">
+    <div><h3>Дисциплина системы</h3><p>Цвета #111, #fff, кремовый #f4f0e9, серый #5e5e62 и линии #dedbd5. Ноль скруглений, ноль теней, одна гарнитура Cocomat Pro. Все пары «текст на сплошном фоне» проходят WCAG: от 5,7:1 до 18,9:1. Это держит премиальный тон.</p></div>
+    <div><h3>Переключатель «С чего начать?»</h3><p>Делит аудиторию на новичков и практиков и меняет следующий шаг и подпись кнопки. Технически сделан правильно: кнопки с <code>aria-pressed</code>, результат объявляется через <code>aria-live</code>.</p></div>
+    <div><h3>Честный тон и чистая база</h3><p>«Без диагностики, лечения и медицинских обещаний». Форма прямо говорит, что вы сами нажмёте «Отправить». Есть skip-link, alt у всех фото, подписи у всех полей, правильный порядок заголовков, нет горизонтальной прокрутки на 390 px.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Главные проблемы</h2>
+  <p class="intro">По убыванию важности. P1 — исправить до запуска, P2 — в ближайшей итерации.</p>
+  <div class="issues">
+
+    <article class="issue">
+      <div class="txt">
+        <h3><span class="chip p1">P1</span>Первый экран сломан визуально</h3>
+        <dl>
+          <div><dt>Где</dt><dd><code>.hero</code>, <code>.hero::after</code>, <code>.hero-media</code>, <code>h1 span</code></dd></div>
+          <div><dt>Что видно</dt><dd><ul>
+            <li>Тёмный градиент, который должен уводить чёрный фон в фото, лежит <em>под</em> картинкой (<code>z-index:-1</code>). Поэтому по x = 720 идёт жёсткий вертикальный шов.</li>
+            <li>У строки «Профессиональное прикосновение.» запрещён перенос (<code>white-space:nowrap</code>). Она уходит на <span class="m">147 px</span> правее сетки и кончается в <span class="m">17 px</span> от края окна. На 1024 — в <span class="m">21 px</span>.</li>
+            <li>Белый заголовок на светлом фото: контраст <span class="m">1,5–2,5:1</span> при норме 3:1. Хвост лида «…к человеку.» — <span class="m">3,4:1</span> при норме 4,5:1.</li>
+          </ul></dd></div>
+          <div><dt>Почему важно</dt><dd>Первый экран — главное впечатление о школе, а он выглядит сырым, и заголовок местами не читается.</dd></div>
+          <div><dt>Как исправить</dt><dd class="fix">Градиент поднять над фото (<code>z-index:1</code>, текст — <code>z-index:2</code>). Убрать <code>nowrap</code>, ограничить ширину h1 до ~650 px (<code>max-width:12ch</code>), чтобы весь текст стоял на чёрном. Кегль <code>clamp(40px, 5vw, 72px)</code>.</dd></div>
+        </dl>
+      </div>
+      <figure><img src="img/1440-01-hero.webp" alt="Первый экран на 1440 px: шов посередине, заголовок доходит до края окна" width="1440" height="900" loading="lazy"><figcaption>1440 px: шов по центру, заголовок упирается в правый край</figcaption></figure>
+    </article>
+
+    <article class="issue">
+      <div class="txt">
+        <h3><span class="chip p1">P1</span>На продающей странице нет фактов для решения</h3>
+        <dl>
+          <div><dt>Где</dt><dd>Первый экран (<code>.hero-facts</code>), ряд фактов в <code>#program</code>, FAQ</dd></div>
+          <div><dt>Что видно</dt><dd><ul>
+            <li>Нет цены, длительности курса, расписания, размера группы, документа об окончании, имён преподавателей.</li>
+            <li>На первом экране стоит «Открытый урок: дата не назначена». «Москва» рядом дублирует лид.</li>
+            <li>В FAQ всего 4 вопроса, главных — о цене, сроках и документе — нет.</li>
+          </ul></dd></div>
+          <div><dt>Почему важно</dt><dd>Человек, который выбирает школу, уйдёт сравнивать туда, где цена и сроки видны. «Дата не назначена» на первом экране прямо гасит желание записаться.</dd></div>
+          <div><dt>Как исправить</dt><dd class="fix">Ряд «Формат / Практика / Обратная связь / Результат» превратить в «Длительность / Группа / Стоимость / Документ». В hero: «Ближайший урок — по записи, пришлём дату» или конкретная дата. В FAQ добавить вопросы о цене, расписании и документе.</dd></div>
+        </dl>
+      </div>
+      <figure><img src="img/1440-03-program.webp" alt="Секция программы: факты с капс-надзаголовками и аккордеон модулей" width="1440" height="900" loading="lazy"><figcaption>Ряд фактов занимает место, где должны быть цена, длительность и документ</figcaption></figure>
+    </article>
+
+    <article class="issue">
+      <div class="txt">
+        <h3><span class="chip p1">P1</span>Рамка фокуса не видна на главной кнопке</h3>
+        <dl>
+          <div><dt>Где</dt><dd><code>a:focus-visible { outline: 2px solid currentColor }</code></dd></div>
+          <div><dt>Что видно</dt><dd><ul>
+            <li>Рамка берёт цвет текста. У белой кнопки «Оставить заявку» текст #111, и рамка #111 сливается с чёрным фоном hero.</li>
+            <li>То же у выбранной карточки маршрута (белая рамка на белом) и у тёмной кнопки формы.</li>
+            <li>У ссылок меню рамка видна — проблема только на инвертированных элементах.</li>
+          </ul></dd></div>
+          <div><dt>Почему важно</dt><dd>При навигации с клавиатуры непонятно, где находишься, причём именно на главной кнопке.</dd></div>
+          <div><dt>Как исправить</dt><dd class="fix">Цвет рамки задавать от фона, а не от текста: на тёмных секциях <code>outline-color:#fff</code>, на светлых <code>#111</code>. Или двойное кольцо: <code>box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink)</code>.</dd></div>
+        </dl>
+      </div>
+      <figure><img src="img/1440-10-focus-invisible-hero-cta.webp" alt="Фокус на кнопке «Оставить заявку»: рамки не видно" width="1440" height="900" loading="lazy"><figcaption>Фокус стоит на «Оставить заявку», но рамки не видно</figcaption></figure>
+    </article>
+
+    <article class="issue">
+      <div class="txt">
+        <h3><span class="chip p2">P2</span>Шесть подписей у одного действия и потерянный выбор</h3>
+        <dl>
+          <div><dt>Что видно</dt><dd><ul>
+            <li>«Записаться», «Оставить заявку», «Оставить заявку на открытый урок», «Получить консультацию по программе», «Консультация по программе», «Продолжить в WhatsApp» — все ведут в одну форму. Кажется, что действий шесть.</li>
+            <li>«Консультация по программе» в контактах ведёт на форму, которая стоит в соседней колонке того же экрана, то есть ничего не делает.</li>
+            <li>Баг: выбрал «Уже практикую», а форма всё равно отправит «Опыт: Начинаю с нуля».</li>
+          </ul></dd></div>
+          <div><dt>Как исправить</dt><dd class="fix">Одно имя основного действия («Записаться на открытый урок») и одно вторичное. Кнопку в <code>.contact-actions</code> убрать. При выборе маршрута выставлять значение <code>#experience</code> в форме.</dd></div>
+        </dl>
+      </div>
+      <figure><img src="img/1440-07-contact.webp" alt="Контакты и форма: лишняя кнопка, форма длиннее левой колонки" width="1440" height="900" loading="lazy"><figcaption>Лишняя кнопка «Консультация» рядом с формой; форма на 93 px длиннее колонки</figcaption></figure>
+    </article>
+
+    <article class="issue">
+      <div class="txt">
+        <h3><span class="chip p2">P2</span>Фото в «Точность без холодности» не сочетаются</h3>
+        <dl>
+          <div><dt>Что видно</dt><dd><ul>
+            <li>Фото студии — единственное цветное, с синей подсветкой, на ч/б странице. Исходник 523×930 растянут до 639×479: на обычном экране в 1,2 раза, на retina в 2,4 раза. Мыло и шум.</li>
+            <li>Рядом ч/б портрет 355 px высотой против 479: низы расходятся на <span class="m">124 px</span>, подписи на разной высоте, между фото пустая колонка <span class="m">118 px</span>.</li>
+            <li>На 768 px портрет раздувается до 720×754 — лицо во весь экран.</li>
+          </ul></dd></div>
+          <div><dt>Как исправить</dt><dd class="fix">Один формат кадра для обоих (4:5 или 3:2), выровненные низы, сетка 7+5 или 6+6 без пустой колонки. Студию перевести в ч/б, исходники от 1300 px по ширине. Лучше показать преподавателей школы, а не только основателя сети.</dd></div>
+        </dl>
+      </div>
+      <figure><img src="img/1440-05-approach-photos-misaligned.webp" alt="Цветное фото студии и ч/б портрет разной высоты" width="1440" height="900" loading="lazy"><figcaption>Разная высота, разная цветность, пустая колонка между кадрами</figcaption></figure>
+    </article>
+
+    <article class="issue">
+      <div class="txt">
+        <h3><span class="chip p2">P2</span>Компоненты расходятся</h3>
+        <dl>
+          <div><dt>Что видно</dt><dd><ul>
+            <li><strong>Кнопки:</strong> 5 вариантов, две высоты (42 и 48 px), два кегля (16 и 17). Hover есть только у трёх, анимации перехода нет нигде (<code>transition: 0s</code>).</li>
+            <li><strong>Аккордеоны:</strong> два стиля. В программе заголовок 22 px и маленький «+», в FAQ 17 px и крупный. Иконки стоят на разной горизонтали (~1271 и ~1264 px).</li>
+            <li><strong>Карточки маршрута:</strong> у невыбранной нет верхней рамки и нет hover — она не похожа на кнопку.</li>
+            <li><strong>Разделители:</strong> две системы линий в одной секции (тёмная сплошная и светлые с разрывами).</li>
+          </ul></dd></div>
+          <div><dt>Как исправить</dt><dd class="fix">Один аккордеон (20 px, SVG-иконка 16 px в боксе 24 px), одна высота кнопок 48 px, hover с переходом 150–200 мс. <code>.route-option { border: 1px solid var(--line) }</code> во всех состояниях.</dd></div>
+        </dl>
+      </div>
+      <figure><img src="img/1440-06-faq-gaps.webp" alt="FAQ: второй стиль аккордеона и увеличенный отступ под заголовком" width="1440" height="900" loading="lazy"><figcaption>FAQ: другой стиль аккордеона и 72 px под заголовком вместо 48</figcaption></figure>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <h2>Отступы: где лишние, где тесно</h2>
+  <p class="intro">Расстояние от последнего элемента одной секции до первого элемента следующей, замер на 1440 px. Пунктир — 96 px, основной шаг самой страницы. Красным отмечены выбросы.</p>
+  <div class="gaps" role="img" aria-label="Расстояния между секциями: 48, 144, 96, 144, 192, 192, 129 пикселей">
+    <div class="gap-row"><span class="name">Hero → «С чего начать?»</span><div class="track"><div class="fill out" style="width:25%"><span>48</span></div><i class="target" style="left:50%"></i></div></div>
+    <div class="gap-row"><span class="name">«С чего начать?» → Программа</span><div class="track"><div class="fill" style="width:75%"><span>144</span></div><i class="target" style="left:50%"></i></div></div>
+    <div class="gap-row"><span class="name">Программа → Практика</span><div class="track"><div class="fill" style="width:50%"><span>96</span></div><i class="target" style="left:50%"></i></div></div>
+    <div class="gap-row"><span class="name">Практика → Подход</span><div class="track"><div class="fill" style="width:75%"><span>144</span></div><i class="target" style="left:50%"></i></div></div>
+    <div class="gap-row"><span class="name">Подход → FAQ</span><div class="track"><div class="fill out" style="width:100%"><span>192</span></div><i class="target" style="left:50%"></i></div></div>
+    <div class="gap-row"><span class="name">FAQ → Контакты</span><div class="track"><div class="fill out" style="width:100%"><span>192</span></div><i class="target" style="left:50%"></i></div></div>
+    <div class="gap-row"><span class="name">Контакты → Подвал</span><div class="track"><div class="fill" style="width:67%"><span>129</span></div><i class="target" style="left:50%"></i></div></div>
+    <p class="note">Вся ширина полосы = 192 px.</p>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Блок</th><th>Сейчас, px</th><th>Проблема</th><th>Как надо</th></tr></thead>
+      <tbody>
+        <tr><td>«С чего начать?»</td><td class="num">48 / 48</td><td><span class="bad">Прилип к hero.</span> У остальных секций 96 px сверху и снизу</td><td class="num">96 сверху, 80 снизу</td></tr>
+        <tr><td>↳ карточки → «Первый шаг»</td><td class="num">56</td><td class="warn">Выбивается из шага 48</td><td class="num">48</td></tr>
+        <tr><td>Программа: факты → модули</td><td class="num">48 + 24</td><td><span class="warn">Визуально 72 px</span> из-за <code>padding-bottom:24</code> у фактов, рядом зазоры по 48</td><td>убрать 24 → <span class="m">48</span></td></tr>
+        <tr><td>Практика: шаги на тёмном</td><td class="num">48 / 48</td><td class="warn">Тесно под большим фото</td><td class="num">64 / 96</td></tr>
+        <tr><td>«Точность без холодности»</td><td class="num">96 / 96</td><td><span class="bad">Дыра 124 px</span> под портретом, пустая колонка 118 px</td><td>фото одной высоты, сетка 7+5</td></tr>
+        <tr><td>FAQ: заголовок → список</td><td class="num">72</td><td class="warn">Во всех других секциях 48</td><td class="num">48</td></tr>
+        <tr><td>Контакты</td><td class="num">96 / 96</td><td><span class="warn">Левая колонка на 93 px короче формы</span>; у списка случайный <code>margin-bottom:17px</code></td><td>форме <code>align-self:start</code>, margin 0</td></tr>
+        <tr><td>Подвал</td><td class="num">32 / 32</td><td><span class="warn">Базовые линии лого и текста разъехались на ~7 px</span>; слоган смещён от центра на 32 px</td><td><code>align-items: baseline</code>, слоган по центру через grid</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col">Нужна одна шкала, применённая везде одинаково: на десктопе <span class="m">24 / 48 / 96</span>, на мобильном <span class="m">16 / 32 / 48</span>.</p>
+
+  <div class="shots">
+    <figure><img src="img/1440-02-route.webp" alt="Блок «С чего начать?» сразу под первым экраном" width="1440" height="900" loading="lazy"><figcaption>«С чего начать?»: 48 px от первого экрана</figcaption></figure>
+    <figure><img src="img/1440-08-footer.webp" alt="Подвал: разъехавшиеся базовые линии" width="1440" height="900" loading="lazy"><figcaption>Подвал: базовые линии и центр слогана</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Типографика</h2>
+  <div class="scale">
+    <div>
+      <p class="label">Сейчас, десктоп</p>
+      <div class="row"><span>h1</span><span class="m">72 / вес 300</span></div>
+      <div class="row"><span>h2</span><span class="m">56 / вес 300</span></div>
+      <div class="row"><span>h3, модули</span><span class="m">22 / вес 400</span></div>
+      <div class="row"><span>Текст, кнопки</span><span class="m">17</span></div>
+      <div class="row"><span>Надзаголовки, подписи</span><span class="m">14</span></div>
+    </div>
+    <div>
+      <p class="label">Предложение</p>
+      <div class="row"><span>Десктоп</span><span class="m">72 · 48 · 28 · 20 · 17 · 14</span></div>
+      <div class="row"><span>Мобильный</span><span class="m">40 · 30 · 22 · 17</span></div>
+      <div class="row"><span>Длина строки</span><span class="m">max-width: 640px</span></div>
+      <div class="row"><span>Цифры (телефон, цены)</span><span>отдельная гарнитура</span></div>
+    </div>
+  </div>
+  <ul class="plain">
+    <li>От h1 к h2 шаг слишком мал (1,29×), от h2 к h3 провал (2,5×): среднего уровня нет.</li>
+    <li>На телефоне h1 = h2 = 32 px, иерархия пропадает. На 768 h1 32 px, на 1024 сразу 56 — резкий скачок.</li>
+    <li>Работают только веса 300 и 400: h3 отличается от текста одним размером.</li>
+    <li>Строки в ответах FAQ и программы ~105–110 знаков, в лиде hero ~90. Норма 65–75.</li>
+    <li>В Cocomat ноль почти не отличить от буквы «О»: телефон читается как «12О-ОО-32».</li>
+    <li>Пять капс-надзаголовков (в hero и над каждым фактом) — шаблонный приём, автоматический детектор тоже его отметил.</li>
+    <li>Висячие слова одни на строке: «мастера.», «практику.», «35» в адресе, «холодности.», на кнопке «…на открытый / урок».</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Мобильная версия (390 px)</h2>
+  <div class="phones">
+    <figure><img src="img/390-01-hero.webp" alt="Первый экран на телефоне" width="780" height="1688" loading="lazy"><figcaption>Фото растянуто ~2,3×, тёмное мыло</figcaption></figure>
+    <figure><img src="img/390-02-route-cramped-picker.webp" alt="Карточки маршрута на телефоне" width="780" height="1688" loading="lazy"><figcaption>Без описаний, «урок» на новой строке</figcaption></figure>
+    <figure><img src="img/390-03-program-facts-stack.webp" alt="Четыре факта занимают целый экран" width="780" height="1688" loading="lazy"><figcaption>4 строки занимают 772 px</figcaption></figure>
+    <figure><img src="img/390-05-approach-photos.webp" alt="Фото студии и портрет во всю ширину" width="780" height="1688" loading="lazy"><figcaption>Портрет во всю ширину</figcaption></figure>
+    <figure><img src="img/390-06-contact-links-small.webp" alt="Ссылки контактов высотой 17 px" width="780" height="1688" loading="lazy"><figcaption>Ссылки по 17 px высоты</figcaption></figure>
+    <figure><img src="img/390-07-menu-open.webp" alt="Открытое мобильное меню" width="780" height="1688" loading="lazy"><figcaption>Иконка меню не меняется на крестик</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>Вся страница — <span class="m">9,6 экрана</span>, форма начинается только на ~7-м.</li>
+    <li>Четыре однострочных факта занимают <span class="m">772 px</span>: между карточками 48 px, у каждой капс-надзаголовок. Лучше сетка 2×2 или зазоры по 16 px.</li>
+    <li>Ссылки телефона, Telegram и почты — <span class="m">17 px</span> высоты, «myatbrands.ru» в подвале — 14 px. Норма для пальца — 44 px.</li>
+    <li>Фото первого экрана (667×1000) растянуто примерно в 2,3 раза: руки, то есть сам предмет, не читаются.</li>
+    <li>В карточках маршрута пропадают описания, остаются одни заголовки.</li>
+    <li>Иконка меню — две полоски, похожие на «=», и не становится крестиком при открытии.</li>
+    <li>Горизонтальной прокрутки нет, поля формы и кнопки 48 px — это сделано хорошо.</li>
+  </ul>
+  <figure class="portrait-shot"><img src="img/768-02-giant-portrait.webp" alt="Планшет 768 px: портрет 720×754" width="1440" height="1920" loading="lazy"><figcaption>Планшет 768 px: портрет растягивается до 720×754</figcaption></figure>
+</section>
+
+<section>
+  <h2>Оценка по эвристикам Нильсена</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Критерий</th><th>Балл</th><th>Главная проблема</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Видно, что происходит</td><td class="num">2</td><td>Нет hover и переходов, нет активного пункта меню, выбор маршрута теряется в форме</td></tr>
+        <tr><td class="num">2</td><td>Язык пользователя</td><td class="num">3</td><td>«Разминания», «поставить руку», «стандарт «Мять»» новичку непонятны; пункты меню не совпадают с заголовками</td></tr>
+        <tr><td class="num">3</td><td>Контроль и свобода</td><td class="num">3</td><td>Меню не показывает «закрыть»</td></tr>
+        <tr><td class="num">4</td><td>Единообразие</td><td class="num">2</td><td>5 кнопок, 2 аккордеона, 6 подписей у одного действия</td></tr>
+        <tr><td class="num">5</td><td>Защита от ошибок</td><td class="num">2</td><td>Поля формы молча уходят с неверными значениями по умолчанию</td></tr>
+        <tr><td class="num">6</td><td>Узнавание вместо памяти</td><td class="num">3</td><td>В каждом аккордеоне программы спрятано одно предложение</td></tr>
+        <tr><td class="num">7</td><td>Гибкость</td><td class="num">3</td><td>Пять каналов связи — для лендинга нормально</td></tr>
+        <tr><td class="num">8</td><td>Эстетика и минимализм</td><td class="num">3</td><td>Чисто, но три одинаковых ряда колонок подряд</td></tr>
+        <tr><td class="num">9</td><td>Восстановление после ошибок</td><td class="num">2</td><td>Своё сообщение «Укажите имя…» перебивает системный пузырь браузера</td></tr>
+        <tr><td class="num">10</td><td>Помощь</td><td class="num">2</td><td>В FAQ 4 вопроса, нет цены, сроков и документа</td></tr>
+        <tr><td></td><td><strong>Итого</strong></td><td class="num"><strong>25/40</strong></td><td>Средне: система опрятная, механика и содержание проседают</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Свой стиль или шаблон</h2>
+  <div class="two">
+    <p>Скорее шаблон с авторским текстом. Раздвоенный hero, одинаковая шапка секции (заголовок слева, абзац справа) четыре раза, три одинаковых ряда колонок, аккордеоны, контакты рядом с формой. Если сменить логотип и фото, получится лендинг любой школы йоги или бьюти-студии. Ч/б фото с тонкой геометрической гарнитурой — привычный ход «премиального спа».</p>
+    <p>Своё здесь — тексты («Сначала показать. Затем поставить руку», «Тело. Тишина. Контроль.»), переключатель маршрута и лучший кадр страницы: фото-цитата в «Практике». На этих точках и стоит строить характер: например, сделать руки и технику главным визуальным мотивом всей страницы.</p>
+  </div>
+  <figure><img src="img/1440-04-practice.webp" alt="Секция «Практика»: фото с цитатой и шаги" width="1440" height="900" loading="lazy"><figcaption>Лучший кадр страницы — фото-цитата в «Практике»</figcaption></figure>
+</section>
+
+<section>
+  <h2>Мелочи</h2>
+  <ul class="plain">
+    <li>Нет favicon (404), нет og-тегов для превью ссылки в мессенджерах.</li>
+    <li>В подвале нет юридической информации и политики конфиденциальности, хотя форма собирает имя и телефон.</li>
+    <li>Номер WhatsApp (+7 910…) отличается от телефона на сайте (+7 495…).</li>
+    <li>Заявка уходит только через WhatsApp: у кого его нет, тот отвалится на последнем шаге.</li>
+    <li>Фото ниже первого экрана не грузятся лениво; фото практики 1680 px отдаётся телефону с экраном 390 px; шрифты весят 182 КБ.</li>
+    <li>Шапка на 94% белая, без размытия: сквозь неё просвечивает контент.</li>
+    <li>Блоки повторяют друг друга: «демонстрация», «обратная связь», «цельный ритуал» есть и в фактах, и в шагах практики.</li>
+    <li>На странице стоит <code>noindex</code> — для тестовой версии /29/ это, видимо, нормально, но перед запуском убрать.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Что показали автоматические проверки</h2>
+  <ul class="plain">
+    <li><strong>Lighthouse:</strong> доступность 100, лучшие практики 96, SEO 66 (только из-за <code>noindex</code>). Невидимую рамку фокуса и мелкие ссылки он не ловит: его порог для нажатия 24 px вместо 44.</li>
+    <li><strong>Детектор impeccable:</strong> капс-надзаголовок над h1 как шаблонный приём и 6 висячих слов. Совпадает с ручным разбором.</li>
+    <li><strong>Проверки taste-skill:</strong> подтвердили невидимый фокус на трёх элементах, растянутые фото, h2 размером с h1 на планшете и телефоне, сдвиг краёв (шапка на линии 164 px, первый экран на 140), мелкие ссылки, 48 px между hero и следующим блоком. Большая часть остальных замечаний — вкусовые правила самого набора (например, «каждая секция ровно в экран»), их в разбор не включал.</li>
+    <li>Скорость в порядке: 569 КБ, 9 запросов, ноль JS-файлов, LCP 0,25–0,7 с, сдвиг макета 0,009.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Порядок работ</h2>
+  <ol class="steps">
+    <li>Первый экран: градиент над фото, перенос и ширина h1, контраст.</li>
+    <li>Рамка фокуса от цвета фона.</li>
+    <li>Факты для решения: цена, длительность, группа, документ, дата урока; три вопроса в FAQ.</li>
+    <li>Одна шкала отступов (24 / 48 / 96 и 16 / 32 / 48) и исправление выбросов из таблицы.</li>
+    <li>Одна кнопка, один аккордеон, hover и переходы; одно имя основного действия; связать выбор маршрута с формой.</li>
+    <li>Фото: единый формат и цвет, исходники нужного размера, преподаватели школы.</li>
+    <li>Мобильная версия: факты сеткой 2×2, ссылки контактов 44 px, крестик в меню.</li>
+    <li>Мелочи: favicon, og-теги, политика конфиденциальности, ленивая загрузка фото.</li>
+  </ol>
+</section>
+
+<footer class="end">
+  <p>Разбор сделан 20 ноября 2026 по версии страницы, открытой в этот день. Замеры даны для ширины 1440 px, если не указано иное.</p>
+</footer>
+
+</div>
+
+</body></html>
